@@ -60,6 +60,12 @@ prometheus:
           - target_label: __address__
             replacement: pve-exporter.kube-prometheus-stack.svc.cluster.local:9221
 
+      - job_name: esp32-bme680
+        static_configs:
+          - targets:
+              - ${esp32_bme680_host}
+        metrics_path: /metrics
+
 prometheusOperator:
   resources:
     requests:
