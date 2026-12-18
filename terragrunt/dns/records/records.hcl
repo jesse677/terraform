@@ -41,6 +41,15 @@ locals {
       # host-header routing does the rest.
       ip_address = "192.168.30.240"
     }
+    plane = {
+      zone   = "taylor.net"
+      domain = "plane.taylor.net"
+      type   = "A"
+      ttl    = 3600
+      # Same Traefik LoadBalancer IP as argocd/kibana/civic-radar - one
+      # shared entrypoint, host-header routing does the rest.
+      ip_address = "192.168.30.240"
+    }
     ollama-pc = {
       zone   = "taylor.net"
       domain = "ollama-pc.taylor.net"

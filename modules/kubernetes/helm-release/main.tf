@@ -13,4 +13,7 @@ resource "helm_release" "this" {
   max_history      = var.max_history
 
   values = var.values
+
+  set           = var.set
+  set_sensitive = var.set_sensitive
 }

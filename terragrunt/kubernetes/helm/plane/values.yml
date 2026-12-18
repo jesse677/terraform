@@ -1,0 +1,46 @@
+# Plane CE - bundled postgres/redis/rabbitmq/minio, fronted by Traefik
+# IngressRoute CRDs (same ingress controller as argocd/kibana/civic-radar).
+# Secrets (env.pgdb_password, env.secret_key, env.live_server_secret_key,
+# rabbitmq.default_password, minio.root_password) are injected via
+# terragrunt.hcl's set_sensitive, not here.
+
+planeVersion: v1.4.2
+
+ingress:
+  enabled: true
+  appHost: "plane.taylor.net"
+  # Leave minioHost/rabbitmqHost empty - no reason to expose either admin
+  # console outside the cluster.
+  minioHost: ""
+  rabbitmqHost: ""
+  ingressClass: "traefik"
+
+# No cert-manager in this cluster yet (kibana/civic-radar are plain HTTP on
+# the internal taylor.net domain too) - leave ssl at its all-false default.
+
+redis:
+  storageClass: local-path
+  volumeSize: 1Gi
+
+postgres:
+  storageClass: local-path
+  volumeSize: 10Gi
+
+rabbitmq:
+  storageClass: local-path
+  volumeSize: 1Gi
+  default_user: plane
+
+minio:
+  storageClass: local-path
+  volumeSize: 10Gi
+  root_user: admin
+
+env:
+  pgdb_username: plane
+  pgdb_name: plane
+  docstore_bucket: uploads
+  default_cluster_domain: cluster.local
+  # Fail the render instead of silently falling back to the chart's public
+  # example SECRET_KEY/LIVE_SERVER_SECRET_KEY if set_sensitive ever misses.
+  requireExplicitSecrets: true

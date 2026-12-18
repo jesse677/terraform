@@ -18,7 +18,8 @@ inputs = {
 
     values = [
         templatefile("values.yml.tpl", {
-            pve_host = get_env("PVE_HOST")
+            pve_host          = get_env("PVE_HOST")
+            esp32_bme680_host = get_env("ESP32_BME680_HOST")
         })
     ]
 }
